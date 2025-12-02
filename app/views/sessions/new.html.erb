@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7 col-sm-9">
+      <div class="text-center mb-4 mt-5">
+        <h1 class="display-4 fw-bold text-success">Welcome Back</h1>
+        <p class="text-muted">Sign in to your Alpha Blog account</p>
+      </div>
+
+      <div class="card shadow-lg border-0 rounded-4 login-card">
+        <div class="card-body p-5">
+          <%= form_with(scope: :session, url: login_path, local: true) do |f| %>
+            <div class="mb-4">
+              <%= f.label :email, class: "form-label fw-semibold" %>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                  <i class="bi bi-envelope text-muted"></i>
+                </span>
+                <%= f.email_field :email, class: "form-control border-start-0 ps-0", placeholder: "your@email.com" %>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <%= f.label :password, class: "form-label fw-semibold" %>
+              <div class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                  <i class="bi bi-lock text-muted"></i>
+                </span>
+                <%= f.password_field :password, class: "form-control border-start-0 ps-0", placeholder: "Enter your password" %>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+              <%= f.submit 'Sign In', class: "btn btn-success btn-lg rounded-pill shadow-sm" %>
+            </div>
+
+            <div class="text-center mt-4">
+              <p class="text-muted mb-0">
+                Don't have an account?
+                <%= link_to "Sign up here", signup_path, class: "text-success text-decoration-none fw-bold" %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="text-center mt-3 mb-5">
+        <small class="text-muted">
+          <%= link_to "← Back to Home", root_path, class: "text-decoration-none text-muted" %>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .login-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+  }
+
+  .input-group-text {
+    border-right: 0;
+  }
+
+  .form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+  }
+
+  .input-group:focus-within .input-group-text {
+    border-color: #198754;
+  }
+</style>
