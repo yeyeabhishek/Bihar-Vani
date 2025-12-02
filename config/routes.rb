@@ -7,7 +7,9 @@ Rails.application.routes.draw do
 
   root 'pages#home'
   get 'about',  to: 'pages#about'
-  resources :articles 
+  resources :articles
+  get 'signup', to: 'users#new'
+  resources :users, except: [:new]
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
