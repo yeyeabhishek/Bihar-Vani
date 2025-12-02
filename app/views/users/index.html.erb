@@ -1,0 +1,46 @@
+<div class="container">
+  <h1 class="text-center mt-4 mb-5 display-4 fw-bold">Alpha Bloggers</h1>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <% @user.each do |user| %>
+          <div class="col">
+            <div class="card h-100 shadow-lg border-0 hover-card">
+              <div class="card-body text-center p-4">
+                <div class="mb-3">
+                  <%= gravatar_for user, size: 120 %>
+                </div>
+                <h4 class="card-title fw-bold mb-2">
+                  <%= link_to user.username, user_path(user), class: "text-success text-decoration-none" %>
+                </h4>
+                <p class="text-muted mb-3">
+                  <i class="bi bi-file-text"></i> <%= pluralize(user.articles.count, 'article') %>
+                </p>
+                <p class="text-muted small mb-3">
+                  <i class="bi bi-calendar-event"></i> Joined <%= time_ago_in_words(user.created_at) %> ago
+                </p>
+                <div class="d-grid gap-2">
+                  <%= link_to 'View Profile', user_path(user), class: "btn btn-success" %>
+                  <%= link_to 'Edit Profile', edit_user_path(user), class: "btn btn-outline-secondary" %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+  }
+</style>
+

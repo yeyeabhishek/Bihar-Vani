@@ -3,6 +3,9 @@
   <h1 class="mt-3"><%= @user.username %>'s Profile</h1>
 </div>
 
+<div class= "text-center mt-4">
+<%= link_to "Edit your Profile", edit_user_path(@user), class: "btn btn-outline-info" %>
+ </div>
 <% if @article.any? %>
   <div class="text-center mb-4">
     <h3>Articles by <%= @user.username %></h3>
