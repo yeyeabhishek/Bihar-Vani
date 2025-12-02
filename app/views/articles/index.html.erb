@@ -4,8 +4,11 @@
 
 <% @article.each do |article| %>
   <div class="card mb-4 shadow-sm">
-    <div class="card-header text-muted">
-      by <%= article.user.username if article.user %>
+    <div class="card-header text-muted d-flex align-items-center">
+      <% if article.user %>
+        <%= gravatar_for article.user, size: 40 %>
+        <span class="ms-2">by <%= link_to article.user.username, user_path(article.user), class: "text-decoration-none" %></span>
+      <% end %>
     </div>
     <div class="card-body">
       <h4 class="card-title text-success"><%= link_to article.title, article_path(article), class: "text-success text-decoration-none" %></h4>
