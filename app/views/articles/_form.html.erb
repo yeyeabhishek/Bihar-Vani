@@ -1,7 +1,10 @@
 <% if @article.errors.any? %>
-  <div class="alert alert-danger alert-dismissible fade show" role="alert">
-    <h4 class="alert-heading">The following errors prevented the article from being saved:</h4>
-    <ul>
+  <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+    <h5 class="alert-heading fw-bold">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      Oops! We found <%= pluralize(@article.errors.count, "error") %>:
+    </h5>
+    <ul class="mb-0 mt-2">
       <% @article.errors.full_messages.each do |msg| %>
         <li><%= msg %></li>
       <% end %>
@@ -10,20 +13,99 @@
   </div>
 <% end %>
 
-<div class="card">
-  <div class="card-body">
+<div class="card shadow-lg border-0 rounded-4 article-form-card">
+  <div class="card-body p-5">
     <%= form_with model: @article, local: true do |f| %>
-      <div class="mb-3">
-        <%= f.label :title, class: "form-label" %>
-        <%= f.text_field :title, class: "form-control", placeholder: "Enter article title" %>
+      <div class="mb-4">
+        <%= f.label :title, class: "form-label fw-semibold" %>
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0">
+            <i class="bi bi-journal-text text-muted"></i>
+          </span>
+          <%= f.text_field :title, class: "form-control border-start-0 ps-0", placeholder: "Enter a captivating title..." %>
+        </div>
+        <small class="text-muted">Make it engaging and descriptive</small>
       </div>
 
-      <div class="mb-3">
-        <%= f.label :description, class: "form-label" %>
-        <%= f.text_area :description, rows: 10, class: "form-control", placeholder: "Enter article description" %>
+      <div class="mb-4">
+        <%= f.label :description, "Content", class: "form-label fw-semibold" %>
+        <div class="position-relative">
+          <span class="article-icon">
+            <i class="bi bi-textarea-t text-muted"></i>
+          </span>
+          <%= f.text_area :description, rows: 12, class: "form-control article-textarea", placeholder: "Share your story, thoughts, or insights here..." %>
+        </div>
+        <small class="text-muted">
+          <i class="bi bi-info-circle me-1"></i>
+          Write your article content here. Markdown supported.
+        </small>
       </div>
 
-      <%= f.submit class: "btn btn-success" %>
+      <div class="d-grid gap-2">
+        <%= f.submit @article.new_record? ? 'Publish Article' : 'Update Article', class: "btn btn-success btn-lg rounded-pill shadow-sm" %>
+      </div>
+
+      <% if !@article.new_record? %>
+        <div class="text-center mt-4">
+          <small class="text-muted">
+            Last updated <%= time_ago_in_words(@article.updated_at) %> ago
+          </small>
+        </div>
+      <% end %>
     <% end %>
   </div>
 </div>
+
+<style>
+  .article-form-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .article-form-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+  }
+
+  .input-group-text {
+    border-right: 0;
+  }
+
+  .form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+  }
+
+  .input-group:focus-within .input-group-text {
+    border-color: #198754;
+  }
+
+  .article-textarea {
+    padding-left: 45px !important;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .article-icon {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    z-index: 10;
+    font-size: 1.2rem;
+  }
+
+  .article-textarea:focus {
+    padding-left: 45px !important;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
