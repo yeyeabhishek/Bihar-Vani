@@ -1,6 +1,9 @@
 <div class="container">
   <h1 class="text-center mt-4 mb-5 display-4 fw-bold">Alpha Bloggers</h1>
 
+  <div class="flickr_pagination mb-4">
+  <%= will_paginate @user, :container => false %>
+</div>
   <div class="row justify-content-center">
     <div class="col-lg-10">
       <div class="row row-cols-1 row-cols-md-2 g-4">
